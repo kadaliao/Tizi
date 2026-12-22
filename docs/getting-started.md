@@ -17,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/kadaliao/Tizi/main/install.sh | sh
 
 看到“安装完成”就好了。Mac 上会同时装好桌面版。
 
-也可以从 [Releases](https://github.com/kadaliao/Tizi/releases) 下载 `Tizi-vX.Y.Z.dmg`，打开后把「TiziDesktop」拖进「Applications」。应用没有 Apple 公证，首次打开要按磁盘映像里的说明，在「系统设置 → 隐私与安全性」点一次「仍要打开」。
+也可以从 [Releases](https://github.com/kadaliao/Tizi/releases) 下载 `Tizi-vX.Y.Z.dmg`，打开后把「TiziDesktop」拖进「Applications」。应用经过 Apple 公证，首次打开时点「打开」就行（v1.2.1 及更早的版本没有公证，要到「系统设置 → 隐私与安全性」点一次「仍要打开」）。
 
 首次连接会自动下载 Mihomo 核心，需要能访问 github.com。
 

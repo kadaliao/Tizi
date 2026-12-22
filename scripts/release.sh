@@ -29,6 +29,10 @@ if [ "${SKIP_VERSION_CHECK:-}" != "1" ]; then
 		exit 1
 	fi
 fi
+# 签名和公证：不设就是 ad-hoc 签名、不公证（见 macos/scripts/build-app.sh）。
+SIGN_IDENTITY="${SIGN_IDENTITY:--}"
+NOTARY_PROFILE="${NOTARY_PROFILE:-}"
+export SIGN_IDENTITY NOTARY_PROFILE
 dist="$root/dist"
 rm -rf "$dist"
 mkdir -p "$dist"
@@ -43,12 +47,32 @@ for platform in darwin:arm64 darwin:amd64 linux:amd64; do
 		-ldflags "-s -w -X main.version=$VERSION" \
 		-o "$work/tizi" \
 		./cmd/tizi
+	# 命令行程序也签名；Go 交叉编译出来的只有 ad-hoc 签名。单个程序钉不了票据，下面单独公证，系统联网核对。
+	if [ "$os" = darwin ] && [ "$SIGN_IDENTITY" != "-" ]; then
+		codesign --force --sign "$SIGN_IDENTITY" --options runtime --timestamp --identifier com.kadaliao.tizi "$work/tizi"
+	fi
 	COPYFILE_DISABLE=1 tar --no-xattrs -czf "$dist/tizi-$os-$arch.tar.gz" -C "$work" tizi
 	case "$os" in
 	darwin) mv "$work/tizi" "$dist/engine-$arch" ;;
 	esac
 	rm -rf "$work"
 done
+
+if [ -n "$NOTARY_PROFILE" ]; then
+	mkdir "$dist/cli"
+	cp "$dist/engine-arm64" "$dist/engine-amd64" "$dist/cli/"
+	ditto -c -k --keepParent "$dist/cli" "$dist/cli.zip"
+	result="$(xcrun notarytool submit "$dist/cli.zip" --keychain-profile "$NOTARY_PROFILE" --wait --output-format json)"
+	printf '%s\n' "$result"
+	case "$result" in
+	*'"status":"Accepted"'* | *'"status": "Accepted"'*) ;;
+	*)
+		printf 'error: 命令行程序公证没通过\n' >&2
+		exit 1
+		;;
+	esac
+	rm -rf "$dist/cli" "$dist/cli.zip"
+fi
 
 # 桌面版：通用二进制 .app，内含通用引擎，首次打开时自动装到 ~/.local/bin。
 # zip 由 install.sh 和 tizi update 安装，dmg 供直接下载安装。

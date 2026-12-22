@@ -53,7 +53,7 @@ gh release create "$VERSION" dist/* --verify-tag --title "$VERSION" --notes-file
 gh workflow run bump.yml -R kadaliao/homebrew-tap   # 让 Homebrew tap 马上更新，不跑也会在 6 小时内更新
 ```
 
-`make release` 要求工作树干净、README 里的版本号与 `VERSION` 一致，产出 macOS（arm64、amd64）和 Linux amd64 的命令行包、桌面版 zip 和 dmg，以及 `checksums.txt`。`install.sh`、`tizi update` 和 Homebrew tap 按这些文件名下载，改名时要同步修改。
+`make release` 要求工作树干净、README 里的版本号与 `VERSION` 一致，产出 macOS（arm64、amd64）和 Linux amd64 的命令行包、桌面版 zip 和 dmg，以及 `checksums.txt`。发布时设 `SIGN_IDENTITY="Developer ID Application: …"` 和 `NOTARY_PROFILE=<notarytool 凭据名>`，macOS 的程序会签名并公证；不设就是 ad-hoc 签名。`install.sh`、`tizi update` 和 Homebrew tap 按这些文件名下载，改名时要同步修改。
 
 [kadaliao/homebrew-tap](https://github.com/kadaliao/homebrew-tap) 的定时工作流会跟上最新的正式版，更新 `Formula/tizi.rb`（终端版和命令行）和 `Casks/tizi-desktop.rb`（桌面版）的版本号和 sha256。formula 和 cask 的其他内容直接在 tap 里改。
 
