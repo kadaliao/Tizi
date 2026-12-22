@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-22
+
 ### 变更
 
 - macOS 桌面版和命令行程序改用 Developer ID 签名，并经过 Apple 公证。从 Releases 下载 `.dmg` 安装的，第一次打开不用再去「系统设置 → 隐私与安全性」点「仍要打开」。
@@ -72,7 +74,8 @@
 - 系统：TUN 接管、DNS 接管与恢复、连接期间关闭公网 IPv6、隧道自动恢复、微信图片直连修复、诊断。
 - 界面：macOS 桌面版（简洁模式和高级模式、菜单栏）、终端版、命令行；一键更新；Clash Mi 扫码导入；TraceScope 网络可视化看板。
 
-[Unreleased]: https://github.com/kadaliao/Tizi/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/kadaliao/Tizi/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/kadaliao/Tizi/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/kadaliao/Tizi/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/kadaliao/Tizi/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/kadaliao/Tizi/compare/v1.0.0...v1.1.0
